@@ -1,0 +1,8 @@
+[
+  "planned_stops",
+  "planned_duration_minutes",
+  "planned_distance_km",
+  "route_n_parcels",
+  "route_weight_kg",
+  "route_load_ratio"
+]

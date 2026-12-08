@@ -1,0 +1,11 @@
+keep,consider_dropping,business_reason
+planned_stops,route_n_consignments,Identical counts (corr = 1.0): both are stops on the route
+hours_booking_to_departure,mins_depot_scan_to_departure,Depot scan happens a fixed time after booking (corr = 1.0): same information
+hours_booking_to_departure,mins_verified_before_departure,Verification follows booking by 15 min; the second also has missing values
+load_window_min,mins_sorted_to_departure,Both measure how long the vehicle sat in loading; keep the route-plan variable
+total_weight_kg,total_volume_litres,Heavier parcels are bigger parcels; weight is easier to explain to ops
+slack_after_delay_min,slack_at_plan_min,Slack after delay already contains the planned slack; dep_delay_min stays separately
+planned_stop_number,planned_eta_min_from_departure,Later stop = later ETA; stop number is what a controller sees on the manifest
+planned_stop_number,stop_position_ratio,Ratio is the stop number divided by route size (route size goes into PCA)
+"planned_stop_number, slack_after_delay_min",hours_to_deadline_at_departure,Deadline-minus-T equals slack + planned ETA; corr 0.84 with stop number (VIF > 20 in a first pass)
+(none),fc_n_revisions_before_dep,Constant (always 1 revision before departure) - no information

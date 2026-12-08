@@ -1,0 +1,26 @@
+feature,VIF
+dep_delay_min,3.5735515692976305
+fc_rain_mm,2.731377918643714
+typical_access_score,2.7088411548477
+geo_quality_score,2.6504122086498914
+service_tier_Standard,2.6404429884460465
+slack_after_delay_min,2.6051876927511044
+load_window_min,2.4808734858349717
+fc_visibility_km,2.431388875491286
+depot_miss_rate_30d,1.7587432373828304
+service_tier_Same-day,1.7334730557566669
+zone_miss_rate_60d,1.7006013207046133
+pca_1,1.1843522626622582
+planned_stop_number,1.1567613747100989
+total_weight_kg,1.0756312957190477
+fc_traffic_index,1.0678840021867042
+driver_miss_rate_60d,1.060403056076131
+pca_3,1.047550677606142
+pca_2,1.0320802009254597
+any_fragile,1.0164322087679034
+vehicle_age_days,1.0158543944049165
+driver_tenure_days,1.0125736444226157
+days_since_last_service,1.0098295412639877
+building_access_type_Restricted access,1.0026955421754993
+contact_verified,1.0018222925858802
+call_before_arrival,1.0012959171313387

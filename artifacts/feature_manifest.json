@@ -1,0 +1,73 @@
+{
+  "target": "missed_promise",
+  "grain": "one row per consignment, scored at the route actual_departure_at",
+  "holdout_starts": "2026-04-01",
+  "training_ends": "2026-03-31",
+  "fefe_fitting_ends": "2025-12-31",
+  "warmup_months": [
+    "2025-01",
+    "2025-02"
+  ],
+  "validation_months": [
+    "2026-01",
+    "2026-02",
+    "2026-03"
+  ],
+  "features": [
+    "pca_1",
+    "pca_2",
+    "pca_3",
+    "slack_after_delay_min",
+    "dep_delay_min",
+    "planned_stop_number",
+    "geo_quality_score",
+    "typical_access_score",
+    "fc_traffic_index",
+    "fc_rain_mm",
+    "fc_visibility_km",
+    "load_window_min",
+    "driver_miss_rate_60d",
+    "zone_miss_rate_60d",
+    "depot_miss_rate_30d",
+    "driver_tenure_days",
+    "contact_verified",
+    "total_weight_kg",
+    "vehicle_age_days",
+    "days_since_last_service",
+    "service_tier_Same-day",
+    "service_tier_Standard",
+    "building_access_type_Restricted access"
+  ],
+  "pca_input_columns": [
+    "planned_stops",
+    "planned_duration_minutes",
+    "planned_distance_km",
+    "route_n_parcels",
+    "route_weight_kg",
+    "route_load_ratio"
+  ],
+  "missing_flags": [
+    "mins_verified_before_departure",
+    "total_weight_kg",
+    "driver_miss_rate_60d"
+  ],
+  "categorical_inputs": [
+    "service_tier",
+    "recipient_type",
+    "building_access_type",
+    "routing_strategy",
+    "training_band",
+    "contract_type",
+    "vehicle_type",
+    "fuel_type",
+    "zone_type",
+    "depot_id"
+  ],
+  "constant_columns_dropped": [
+    "fc_n_revisions_before_dep"
+  ],
+  "capacity_per_day": 15,
+  "cost_intervention_inr": 120,
+  "cost_missed_promise_inr": 350,
+  "rules": "All FEFE fitting on development (Mar-Dec 2025); Jan-Mar 2026 validation transformed without fitting; Apr-Jun 2026 holdout untouched"
+}

@@ -1,0 +1,92 @@
+table,column,sample_dtype,meaning,availability_guidance
+consignments,consignment_id,object,Shipment/commitment record ID,Static or planned; verify timestamps where relevant
+consignments,booking_at,object,Time booking was created,Static or planned; verify timestamps where relevant
+consignments,route_id,object,Assigned dispatch/run,Static or planned; verify timestamps where relevant
+consignments,recipient_zone_id,object,Planned delivery zone,Static or planned; verify timestamps where relevant
+consignments,service_tier,object,Purchased delivery service level,Static or planned; verify timestamps where relevant
+consignments,promise_deadline_at,object,Customer-facing promised delivery deadline,Static or planned; verify timestamps where relevant
+consignments,recipient_type,object,Delivery-site type,Static or planned; verify timestamps where relevant
+consignments,contact_verified_at,object,"Time contact details were verified, if verified",Static or planned; verify timestamps where relevant
+delivery_attempts,attempt_id,object,Delivery attempt ID,After departure / outcome evidence
+delivery_attempts,consignment_id,object,Commitment attempted,After departure / outcome evidence
+delivery_attempts,attempt_number,int64,Attempt ordinal,After departure / outcome evidence
+delivery_attempts,attempt_at,object,Time actual attempt happened,After departure / outcome evidence
+delivery_attempts,attempt_status,object,Outcome of attempt,After departure / outcome evidence
+delivery_attempts,failure_reason,object,Failure explanation when applicable,After departure / outcome evidence
+delivery_outcomes,consignment_id,object,Commitment whose lifecycle has concluded,After departure / outcome evidence
+delivery_outcomes,final_status,object,Final observed state after dispatch,After departure / outcome evidence
+delivery_outcomes,delivered_at,object,"Time delivered successfully, null otherwise",After departure / outcome evidence
+delivery_outcomes,case_closed_at,object,Time resolution status was recorded,After departure / outcome evidence
+delivery_outcomes,proof_quality_flag,float64,Post-delivery proof quality metadata,After departure / outcome evidence
+depots,depot_id,object,Depot identifier,Static or planned; verify timestamps where relevant
+depots,city,object,City,Static or planned; verify timestamps where relevant
+depots,region_code,object,City abbreviation,Static or planned; verify timestamps where relevant
+depots,dock_capacity,int64,Number of dock-handling capacity units,Static or planned; verify timestamps where relevant
+depots,opened_on,object,Depot open date,Static or planned; verify timestamps where relevant
+dispatch_runs,route_id,object,Dispatch/run ID,Static or planned; verify timestamps where relevant
+dispatch_runs,depot_id,object,Starting depot,Static or planned; verify timestamps where relevant
+dispatch_runs,driver_id,object,Assigned driver,Static or planned; verify timestamps where relevant
+dispatch_runs,vehicle_id,object,Assigned vehicle,Static or planned; verify timestamps where relevant
+dispatch_runs,plan_created_at,object,Time this route plan was produced,Static or planned; verify timestamps where relevant
+dispatch_runs,loading_started_at,object,Time loading began,Static or planned; verify timestamps where relevant
+dispatch_runs,planned_departure_at,object,Scheduled depot departure,Static or planned; verify timestamps where relevant
+dispatch_runs,actual_departure_at,object,Recorded vehicle departure,At departure event
+dispatch_runs,planned_stops,int64,Stops shown on the route plan,Static or planned; verify timestamps where relevant
+dispatch_runs,planned_distance_km,float64,Planned route road distance,Static or planned; verify timestamps where relevant
+dispatch_runs,planned_duration_minutes,float64,Planned route elapsed minutes,Static or planned; verify timestamps where relevant
+dispatch_runs,routing_strategy,object,Route-generation method,Static or planned; verify timestamps where relevant
+dispatch_stops,stop_id,object,Planned stop ID,Static or planned; verify timestamps where relevant
+dispatch_stops,route_id,object,Run assigned to stop,Static or planned; verify timestamps where relevant
+dispatch_stops,consignment_id,object,Delivery commitment associated with planned stop,Static or planned; verify timestamps where relevant
+dispatch_stops,planned_stop_number,int64,Stop sequence on manifest,Static or planned; verify timestamps where relevant
+dispatch_stops,planned_arrival_at,object,Estimated arrival from route plan,Static or planned; verify timestamps where relevant
+dispatch_stops,planned_service_minutes,float64,Allowed time at stop,Static or planned; verify timestamps where relevant
+dispatch_stops,building_access_type,object,Access description collected before leaving depot,Static or planned; verify timestamps where relevant
+dispatch_stops,geo_quality_score,float64,Pre-dispatch address/geocoding score,Static or planned; verify timestamps where relevant
+dispatch_stops,delivery_instructions,object,Instructions noted before dispatch,Static or planned; verify timestamps where relevant
+drivers,driver_id,object,Driver ID,Static or planned; verify timestamps where relevant
+drivers,home_depot_id,object,Driver base depot,Static or planned; verify timestamps where relevant
+drivers,joined_on,object,Date driver joined,Static or planned; verify timestamps where relevant
+drivers,training_band,object,Training completion band,Static or planned; verify timestamps where relevant
+drivers,contract_type,object,Employment arrangement,Static or planned; verify timestamps where relevant
+forecast_updates,forecast_id,object,Unique forecast update,Event-timestamp dependent: check as-of departure
+forecast_updates,route_id,object,Route covered by forecast,Event-timestamp dependent: check as-of departure
+forecast_updates,forecast_issued_at,object,Time this forecast became available,Event-timestamp dependent: check as-of departure
+forecast_updates,forecast_rain_mm,float64,Forecast precipitation (mm),Event-timestamp dependent: check as-of departure
+forecast_updates,forecast_traffic_index,float64,"Forecast congestion, 0–1",Event-timestamp dependent: check as-of departure
+forecast_updates,forecast_wind_kph,float64,Forecast wind speed,Event-timestamp dependent: check as-of departure
+forecast_updates,forecast_visibility_km,float64,Forecast visibility,Event-timestamp dependent: check as-of departure
+maintenance_events,maintenance_id,object,Maintenance job ID,Event-timestamp dependent: check as-of departure
+maintenance_events,vehicle_id,object,Vehicle maintained,Event-timestamp dependent: check as-of departure
+maintenance_events,service_completed_at,object,When service actually completed,Event-timestamp dependent: check as-of departure
+maintenance_events,maintenance_type,object,Service category,Event-timestamp dependent: check as-of departure
+maintenance_events,workshop_cost_inr,int64,Cost of work in INR,Event-timestamp dependent: check as-of departure
+parcels,parcel_id,object,Physical parcel ID,Static or planned; verify timestamps where relevant
+parcels,consignment_id,object,Parent shipping commitment,Static or planned; verify timestamps where relevant
+parcels,category,object,Contents product category,Static or planned; verify timestamps where relevant
+parcels,weight_kg,float64,"Measured parcel weight, sometimes unavailable",Static or planned; verify timestamps where relevant
+parcels,volume_litres,float64,Physical volume of parcel,Static or planned; verify timestamps where relevant
+parcels,fragile_flag,int64,Fragile handling requirement,Static or planned; verify timestamps where relevant
+parcels,declared_value_inr,int64,Declared shipment value in INR,Static or planned; verify timestamps where relevant
+route_incidents,incident_id,object,Route disruption event ID,After departure / outcome evidence
+route_incidents,route_id,object,Affected dispatch/run,After departure / outcome evidence
+route_incidents,occurred_at,object,When an incident arose,After departure / outcome evidence
+route_incidents,incident_type,object,Disruption description,After departure / outcome evidence
+route_incidents,resolution_minutes,int64,Realized response and clearance duration,After departure / outcome evidence
+scan_events,scan_id,object,"Scanner event ID, possibly duplicated by raw ingestion retries",Event-timestamp dependent: check as-of departure
+scan_events,parcel_id,object,Scanned physical parcel,Event-timestamp dependent: check as-of departure
+scan_events,scan_at,object,Time event recorded,Event-timestamp dependent: check as-of departure
+scan_events,scan_type,object,Scan type; includes pre/post-dispatch states,Event-timestamp dependent: check as-of departure
+scan_events,scanner_location,object,Depot or delivery-zone code,Event-timestamp dependent: check as-of departure
+vehicles,vehicle_id,object,Vehicle ID,Static or planned; verify timestamps where relevant
+vehicles,home_depot_id,object,Home depot,Static or planned; verify timestamps where relevant
+vehicles,vehicle_type,object,Mode of transport,Static or planned; verify timestamps where relevant
+vehicles,commissioned_on,object,Vehicle first entered service,Static or planned; verify timestamps where relevant
+vehicles,rated_capacity_kg,int64,Rated weight capacity,Static or planned; verify timestamps where relevant
+vehicles,fuel_type,object,Powertrain type,Static or planned; verify timestamps where relevant
+zones,zone_id,object,Delivery zone ID,Static or planned; verify timestamps where relevant
+zones,depot_id,object,Primary depot serving this zone,Static or planned; verify timestamps where relevant
+zones,zone_name,object,Synthetic zone name,Static or planned; verify timestamps where relevant
+zones,zone_type,object,Urbanisation and land-use category,Static or planned; verify timestamps where relevant
+zones,typical_access_score,float64,Long-term access convenience score (higher is easier),Static or planned; verify timestamps where relevant
+zones,avg_road_distance_km,float64,Typical road distance from depot,Static or planned; verify timestamps where relevant

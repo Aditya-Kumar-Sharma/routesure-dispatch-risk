@@ -1,0 +1,15 @@
+table,rows,columns,natural_key,unique_keys,duplicate_keys
+consignments,46628,8,consignment_id,46628,0
+delivery_attempts,48379,6,attempt_id,48379,0
+delivery_outcomes,46628,5,consignment_id,46628,0
+depots,8,5,depot_id,8,0
+dispatch_runs,4200,12,route_id,4200,0
+dispatch_stops,46628,9,stop_id,46628,0
+drivers,280,5,driver_id,280,0
+forecast_updates,5116,7,forecast_id,5116,0
+maintenance_events,1333,5,maintenance_id,1333,0
+parcels,66276,7,parcel_id,66276,0
+route_incidents,434,5,incident_id,434,0
+scan_events,332705,5,scan_id,331380,1325
+vehicles,200,6,vehicle_id,200,0
+zones,40,6,zone_id,40,0

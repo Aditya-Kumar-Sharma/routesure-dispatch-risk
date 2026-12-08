@@ -1,0 +1,67 @@
+feature_name,group,source_tables,definition,available_at,missing_value_treatment,dtype
+service_tier,Booking,consignments,Purchased delivery tier (Standard / Priority / Same-day),Booking time,None missing,categorical
+recipient_type,Booking,consignments,Home / Office / Shop,Booking time,None missing,categorical
+hours_booking_to_departure,Booking,"consignments, dispatch_runs",Hours from booking to vehicle departure,Departure T,None missing,numeric
+hours_to_deadline_at_departure,Booking,"consignments, dispatch_runs",Hours left from T to promise_deadline_at,Departure T,None missing,numeric
+contact_verified,Booking,consignments,1 if recipient contact was verified before dispatch,Verification time <= T,None (flag itself),numeric
+mins_verified_before_departure,Booking,"consignments, dispatch_runs",Minutes between contact verification and T,Verification time <= T,Missing when never verified -> median + missing flag (train-fitted),numeric
+planned_stop_number,Stop,dispatch_stops,Position of stop on the manifest,Plan creation,None missing,numeric
+stop_position_ratio,Stop,"dispatch_stops, dispatch_runs",planned_stop_number / planned_stops,Plan creation,None missing,numeric
+planned_service_minutes,Stop,dispatch_stops,Allowed minutes at this stop,Plan creation,None missing,numeric
+planned_eta_min_from_departure,Stop,"dispatch_stops, dispatch_runs",Minutes from T to planned arrival,Departure T,None missing,numeric
+slack_at_plan_min,Stop,"dispatch_stops, consignments",Promise deadline minus planned arrival (minutes),Plan creation,None missing,numeric
+slack_after_delay_min,Stop,"dispatch_stops, consignments, dispatch_runs",Slack minus departure delay (delay only counts if positive),Departure T,None missing,numeric
+geo_quality_score,Stop,dispatch_stops,Pre-dispatch address / geocode quality (0-100),Before leaving depot,None missing,numeric
+building_access_type,Stop,dispatch_stops,Easy / Apartment security / Commercial reception / Restricted access,Before leaving depot,~2.5% missing -> category Unknown + missing flag,categorical
+has_instructions,Stop,dispatch_stops,1 if delivery instructions exist,Before leaving depot,None (flag itself),numeric
+call_before_arrival,Stop,dispatch_stops,1 if instruction = Call before arrival,Before leaving depot,None (flag itself),numeric
+planned_stops,Route,dispatch_runs,Stops on the route plan,Plan creation,None missing,numeric
+planned_distance_km,Route,dispatch_runs,Planned road distance,Plan creation,None missing,numeric
+planned_duration_minutes,Route,dispatch_runs,Planned elapsed minutes,Plan creation,None missing,numeric
+routing_strategy,Route,dispatch_runs,Optimized / Zone cluster / Fixed route,Plan creation,None missing,categorical
+dep_delay_min,Route,dispatch_runs,Actual minus planned departure (minutes),Departure T,None missing,numeric
+plan_age_hours,Route,dispatch_runs,Hours between plan creation and T,Departure T,None missing,numeric
+load_window_min,Route,dispatch_runs,Minutes between loading start and T,Departure T,None missing,numeric
+dep_hour,Route,dispatch_runs,Hour of day of departure,Departure T,None missing,numeric
+dep_dow,Route,dispatch_runs,Day of week of departure (0=Mon),Departure T,None missing,numeric
+planned_min_per_stop,Route,dispatch_runs,planned_duration_minutes / planned_stops,Plan creation,None missing,numeric
+planned_km_per_stop,Route,dispatch_runs,planned_distance_km / planned_stops,Plan creation,None missing,numeric
+n_parcels,Parcel,parcels,Number of physical parcels in the consignment,Before dispatch,None missing,numeric
+total_weight_kg,Parcel,parcels,Sum of measured parcel weights,Before dispatch,~1.3% missing -> train median + missing flag,numeric
+any_fragile,Parcel,parcels,1 if any parcel is fragile,Before dispatch,None missing,numeric
+total_volume_litres,Parcel,parcels,Sum of parcel volumes,Before dispatch,None missing,numeric
+total_declared_value_inr,Parcel,parcels,Sum of declared values (INR),Before dispatch,None missing,numeric
+route_n_consignments,Route load,consignments,Consignments on the same route,Plan creation,None missing,numeric
+route_n_parcels,Route load,parcels,Parcels on the same route,Plan creation,None missing,numeric
+route_weight_kg,Route load,parcels,Total parcel weight on the route,Plan creation,Missing weights ignored in the sum,numeric
+route_load_ratio,Route load,"parcels, vehicles",Route weight / vehicle rated capacity,Plan creation,None missing,numeric
+mins_depot_scan_to_departure,Scans,scan_events,Minutes from first AT_DEPOT scan to T (scans <= T only),Scan time <= T,None missing,numeric
+mins_sorted_to_departure,Scans,scan_events,Minutes from last SORTED scan to T,Scan time <= T,None missing,numeric
+mins_loaded_to_departure,Scans,scan_events,Minutes from last LOADED scan to T,Scan time <= T,None missing,numeric
+fc_rain_mm,Forecast,forecast_updates,"Forecast rain (mm), latest revision issued <= T",Issue time <= T,None missing,numeric
+fc_traffic_index,Forecast,forecast_updates,"Forecast congestion 0-1, latest revision issued <= T",Issue time <= T,None missing,numeric
+fc_wind_kph,Forecast,forecast_updates,Forecast wind speed,Issue time <= T,None missing,numeric
+fc_visibility_km,Forecast,forecast_updates,Forecast visibility,Issue time <= T,None missing,numeric
+fc_age_min,Forecast,forecast_updates,Minutes between forecast issue and T,Issue time <= T,None missing,numeric
+fc_n_revisions_before_dep,Forecast,forecast_updates,Number of forecast revisions issued <= T,Issue time <= T,None missing,numeric
+driver_tenure_days,Driver,drivers,Days from joining to T,Departure T,None missing,numeric
+training_band,Driver,drivers,Basic / Intermediate / Advanced,Static,None missing,categorical
+contract_type,Driver,drivers,Full-time / Partner,Static,None missing,categorical
+vehicle_type,Vehicle,vehicles,Mini-van / Light truck / Two-wheeler,Static,None missing,categorical
+vehicle_age_days,Vehicle,vehicles,Days from commissioning to T,Departure T,None missing,numeric
+rated_capacity_kg,Vehicle,vehicles,Rated weight capacity,Static,None missing,numeric
+fuel_type,Vehicle,vehicles,Diesel / Petrol / Electric,Static,None missing,categorical
+days_since_last_service,Maintenance,maintenance_events,Days since last completed service <= T,Completion time <= T,Missing if none yet -> median + missing flag,numeric
+services_last_90d,Maintenance,maintenance_events,Jobs completed in the 90 days before T,Completion time <= T,0 when none (true zero),numeric
+maint_cost_last_90d,Maintenance,maintenance_events,Workshop cost (INR) of those jobs,Completion time <= T,0 when none (true zero),numeric
+zone_type,Zone,zones,Dense Urban / Industrial / Mixed Residential / Suburban,Static,None missing,categorical
+typical_access_score,Zone,zones,Long-term access convenience score,Static,None missing,numeric
+avg_road_distance_km,Zone,zones,Typical road distance depot -> zone,Static,None missing,numeric
+depot_id,Depot,depots,Starting depot (category),Static,None missing,categorical
+dock_capacity,Depot,depots,Dock-handling capacity units,Static,None missing,numeric
+driver_resolved_60d,History,"delivery_outcomes, dispatch_runs",Driver consignments RESOLVED (case closed) < T in last 60 d,Case-closed time < T,0 when none,numeric
+driver_miss_rate_60d,History,"delivery_outcomes, dispatch_runs",Missed-promise share of those resolved,Case-closed time < T,NaN if < 5 resolved -> median + missing flag,numeric
+zone_resolved_60d,History,"delivery_outcomes, consignments",Zone consignments resolved < T in last 60 d,Case-closed time < T,0 when none,numeric
+zone_miss_rate_60d,History,"delivery_outcomes, consignments",Missed-promise share of those resolved,Case-closed time < T,NaN if < 5 resolved -> median + missing flag,numeric
+depot_resolved_30d,History,"delivery_outcomes, dispatch_runs",Depot consignments resolved < T in last 30 d,Case-closed time < T,0 when none,numeric
+depot_miss_rate_30d,History,"delivery_outcomes, dispatch_runs",Missed-promise share of those resolved,Case-closed time < T,NaN if < 5 resolved -> median + missing flag,numeric

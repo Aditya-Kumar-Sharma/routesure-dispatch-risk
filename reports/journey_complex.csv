@@ -1,0 +1,21 @@
+event_time,info_available_at,source_table,event,usable_at_dispatch
+2025-09-01 03:15:36,2025-09-01 03:15:36,consignments,Booking created,True
+2025-09-01 03:30:36,2025-09-01 03:30:36,consignments,Recipient contact verified,True
+2025-09-01 04:18:39,2025-09-01 04:18:39,scan_events,Scan: AT_DEPOT,True
+2025-09-01 05:01:00,2025-09-01 05:01:00,dispatch_runs,Route plan created,True
+2025-09-02 05:20:55,2025-09-02 05:20:55,forecast_updates,"Forecast issued (traffic 0.71, rain 15.0 mm)",True
+2025-09-02 07:09:24,2025-09-02 07:09:24,scan_events,Scan: SORTED,True
+2025-09-02 07:22:00,2025-09-02 07:22:00,dispatch_runs,Loading started,True
+2025-09-02 08:01:00,2025-09-01 05:01:00,dispatch_runs,Planned departure,True
+2025-09-02 08:13:13,2025-09-02 08:13:13,scan_events,Scan: LOADED,True
+2025-09-02 08:17:00,2025-09-02 08:17:00,scan_events,Scan: OUT_FOR_DELIVERY,True
+2025-09-02 08:17:00,2025-09-02 08:17:00,dispatch_runs,>>> VEHICLE DEPARTS = PREDICTION MOMENT T <<<,True
+2025-09-02 08:34:00,2025-09-02 08:34:00,forecast_updates,"Forecast issued (traffic 0.73, rain 16.0 mm)",False
+2025-09-02 09:29:04,2025-09-01 05:01:00,dispatch_stops,Planned arrival at stop (plan value),True
+2025-09-02 09:39:52,2025-09-02 09:39:52,route_incidents,Incident: Unexpected congestion (63 min),False
+2025-09-02 10:38:50,2025-09-02 10:38:50,delivery_attempts,Attempt 1: FAILED (Unable to contact),False
+2025-09-02 11:27:22,2025-09-01 03:15:36,consignments,PROMISE DEADLINE (value known at booking),True
+2025-09-03 05:55:21,2025-09-03 05:55:21,delivery_outcomes,Delivered,False
+2025-09-03 05:55:21,2025-09-03 05:55:21,scan_events,Scan: DELIVERED_SCAN,False
+2025-09-03 05:55:21,2025-09-03 05:55:21,delivery_attempts,Attempt 2: DELIVERED ,False
+2025-09-03 08:18:05,2025-09-03 08:18:05,delivery_outcomes,Case closed - outcome recorded,False

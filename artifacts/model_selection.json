@@ -1,0 +1,7 @@
+{
+  "best_model": "Logistic_MLE",
+  "threshold": 0.25,
+  "break_even_probability": 0.3429,
+  "selection": "Highest validation AUC; threshold maximises validation F1",
+  "tree_depth": 5
+}

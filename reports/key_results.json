@@ -1,0 +1,239 @@
+{
+  "join_explosion_rows": 343735,
+  "n_consignments": 46628,
+  "miss_rate": 0.2611,
+  "consignments_per_day": 88.0,
+  "miss_by_tier": {
+    "Standard": 0.1872,
+    "Same-day": 0.2858,
+    "Priority": 0.3868
+  },
+  "rules": [
+    {
+      "rule": "rule_A_premium",
+      "flagged_total": 23916,
+      "flagged_per_day": 45.1,
+      "precision": 0.331,
+      "recall": 0.651,
+      "lift_vs_base": 1.27,
+      "x_times_daily_capacity": 3.0
+    },
+    {
+      "rule": "rule_B_crowded",
+      "flagged_total": 13485,
+      "flagged_per_day": 25.4,
+      "precision": 0.31,
+      "recall": 0.343,
+      "lift_vs_base": 1.19,
+      "x_times_daily_capacity": 1.7
+    }
+  ],
+  "hypothesis_tests": [
+    {
+      "hypothesis": "H1",
+      "test": "Chi-square stops_bucket x missed",
+      "statistic": 311.5,
+      "p_value": 3.15282951643229e-67,
+      "effect_size": 0.089,
+      "effect_name": "Cramer's V"
+    },
+    {
+      "hypothesis": "H1",
+      "test": "ANOVA slack_after_delay x missed",
+      "statistic": 5188.0,
+      "p_value": 0.0,
+      "effect_size": -0.82,
+      "effect_name": "Cohen's d"
+    },
+    {
+      "hypothesis": "H2",
+      "test": "Chi-square access_type x missed",
+      "statistic": 215.7,
+      "p_value": 1.5560016062959324e-45,
+      "effect_size": 0.074,
+      "effect_name": "Cramer's V"
+    },
+    {
+      "hypothesis": "H2",
+      "test": "Mann-Whitney geo_quality x missed",
+      "statistic": 145142854.0,
+      "p_value": 7.665006009968469e-09,
+      "effect_size": 0.481,
+      "effect_name": "prob. of superiority"
+    },
+    {
+      "hypothesis": "H3",
+      "test": "ANOVA fc_traffic x missed",
+      "statistic": 872.0,
+      "p_value": 1.3005518081378679e-189,
+      "effect_size": 0.34,
+      "effect_name": "Cohen's d"
+    },
+    {
+      "hypothesis": "H3",
+      "test": "Chi-square rain_bucket x missed",
+      "statistic": 358.5,
+      "p_value": 2.1698519184745515e-77,
+      "effect_size": 0.095,
+      "effect_name": "Cramer's V"
+    }
+  ],
+  "n_features": 66,
+  "n_sources": 12,
+  "final_rows": 41485,
+  "final_columns": 74,
+  "test": {
+    "winner": "Logistic_MLE",
+    "threshold": 0.25,
+    "rows": 7063,
+    "days": 77,
+    "miss_rate": 0.2624,
+    "auc": 0.752,
+    "precision": 0.4389,
+    "recall": 0.6778,
+    "f1": 0.5328,
+    "all_models_auc": {
+      "Logistic_MLE": 0.752,
+      "Decision_Tree": 0.738,
+      "Random_Forest": 0.7446,
+      "GBM": 0.7492
+    },
+    "rule_auc": {
+      "rule_A_premium": 0.626,
+      "rule_B_crowded": 0.538,
+      "rule_C_min_slack": 0.724
+    },
+    "precision_at_15": 0.5524,
+    "misses_caught_per_day": 8.29,
+    "random_precision_at_15": 0.2624,
+    "lift_at_15": 2.11,
+    "share_of_misses_in_top15": 0.3443,
+    "breakeven_fix_rate": 0.6207,
+    "capacity_table": [
+      {
+        "ranking": "Logistic_MLE",
+        "precision_at_15": 0.5524,
+        "misses_caught_per_day": 8.2857,
+        "share_of_all_misses": 0.3443,
+        "lift_vs_random": 2.1055
+      },
+      {
+        "ranking": "Decision_Tree",
+        "precision_at_15": 0.5351,
+        "misses_caught_per_day": 8.026,
+        "share_of_all_misses": 0.3335,
+        "lift_vs_random": 2.0395
+      },
+      {
+        "ranking": "Random_Forest",
+        "precision_at_15": 0.555,
+        "misses_caught_per_day": 8.3247,
+        "share_of_all_misses": 0.3459,
+        "lift_vs_random": 2.1154
+      },
+      {
+        "ranking": "GBM",
+        "precision_at_15": 0.5498,
+        "misses_caught_per_day": 8.2468,
+        "share_of_all_misses": 0.3427,
+        "lift_vs_random": 2.0956
+      },
+      {
+        "ranking": "rule_C_min_slack",
+        "precision_at_15": 0.5169,
+        "misses_caught_per_day": 7.7532,
+        "share_of_all_misses": 0.3222,
+        "lift_vs_random": 1.9702
+      },
+      {
+        "ranking": "rule_A_premium",
+        "precision_at_15": 0.4251,
+        "misses_caught_per_day": 6.3766,
+        "share_of_all_misses": 0.265,
+        "lift_vs_random": 1.6204
+      },
+      {
+        "ranking": "rule_B_crowded",
+        "precision_at_15": 0.303,
+        "misses_caught_per_day": 4.5455,
+        "share_of_all_misses": 0.1889,
+        "lift_vs_random": 1.155
+      },
+      {
+        "ranking": "random pick (expected)",
+        "precision_at_15": 0.2624,
+        "misses_caught_per_day": 3.9353,
+        "share_of_all_misses": 0.1635,
+        "lift_vs_random": 1.0
+      }
+    ],
+    "economics": [
+      {
+        "fix_rate_pct": 100,
+        "model_net_inr_per_day": 1100.0,
+        "random_pick_net_inr_per_day": -423.0,
+        "model_advantage_inr_per_day": 1523.0
+      },
+      {
+        "fix_rate_pct": 75,
+        "model_net_inr_per_day": 375.0,
+        "random_pick_net_inr_per_day": -767.0,
+        "model_advantage_inr_per_day": 1142.0
+      },
+      {
+        "fix_rate_pct": 50,
+        "model_net_inr_per_day": -350.0,
+        "random_pick_net_inr_per_day": -1111.0,
+        "model_advantage_inr_per_day": 761.0
+      },
+      {
+        "fix_rate_pct": 25,
+        "model_net_inr_per_day": -1075.0,
+        "random_pick_net_inr_per_day": -1456.0,
+        "model_advantage_inr_per_day": 381.0
+      }
+    ],
+    "confusion": [
+      3604,
+      1606,
+      597,
+      1256
+    ],
+    "deciles_top_bottom": [
+      0.6789,
+      0.0651
+    ],
+    "segments_tier": [
+      {
+        "segment": "Priority",
+        "rows": 1681,
+        "miss_rate": 0.4123,
+        "auc": 0.7198,
+        "precision": 0.4887,
+        "recall": 0.8413,
+        "share_of_top15_slots": 0.5177,
+        "share_of_all_misses": 0.374
+      },
+      {
+        "segment": "Same-day",
+        "rows": 1941,
+        "miss_rate": 0.2782,
+        "auc": 0.7343,
+        "precision": 0.4215,
+        "recall": 0.7204,
+        "share_of_top15_slots": 0.329,
+        "share_of_all_misses": 0.2914
+      },
+      {
+        "segment": "Standard",
+        "rows": 3441,
+        "miss_rate": 0.1802,
+        "auc": 0.7177,
+        "precision": 0.3807,
+        "recall": 0.4581,
+        "share_of_top15_slots": 0.1532,
+        "share_of_all_misses": 0.3346
+      }
+    ]
+  }
+}

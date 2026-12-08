@@ -1,0 +1,16 @@
+dispatch_date,route_id,consignment_id,planned_stop_number,service_tier,risk_probability,rank_in_day,reason_1,reason_2,actual_outcome_for_audit
+2026-05-28,RT004044,CN0044897,6,Priority,0.7971,1,tight slack to promise,high forecast traffic,1
+2026-05-28,RT004044,CN0044896,5,Priority,0.7767,2,tight slack to promise,high forecast traffic,0
+2026-05-28,RT004044,CN0044900,9,Standard,0.7729,3,tight slack to promise,high forecast traffic,1
+2026-05-28,RT004044,CN0044898,7,Standard,0.7623,4,tight slack to promise,high forecast traffic,1
+2026-05-28,RT004044,CN0044895,4,Same-day,0.7467,5,tight slack to promise,high forecast traffic,1
+2026-05-28,RT004044,CN0044892,1,Same-day,0.7221,6,tight slack to promise,high forecast traffic,1
+2026-05-28,RT004044,CN0044893,2,Priority,0.7151,7,tight slack to promise,high forecast traffic,0
+2026-05-28,RT004041,CN0044868,11,Priority,0.7042,8,tight slack to promise,restricted building access,0
+2026-05-28,RT004045,CN0044906,5,Priority,0.701,9,tight slack to promise,total_weight_kg,0
+2026-05-28,RT004044,CN0044899,8,Standard,0.6576,10,tight slack to promise,high forecast traffic,0
+2026-05-28,RT004044,CN0044901,10,Standard,0.5563,11,tight slack to promise,high forecast traffic,1
+2026-05-28,RT004049,CN0044961,13,Priority,0.5414,12,tight slack to promise,late stop on route,1
+2026-05-28,RT004045,CN0044910,9,Same-day,0.538,13,tight slack to promise,late stop on route,1
+2026-05-28,RT004041,CN0044861,4,Priority,0.5321,14,tight slack to promise,heavy route workload,0
+2026-05-28,RT004052,CN0044995,8,Priority,0.5287,15,tight slack to promise,pca_3,1

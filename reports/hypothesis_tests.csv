@@ -1,0 +1,7 @@
+hypothesis,test,statistic,p_value,effect_size,effect_name
+H1,Chi-square stops_bucket x missed,311.5,3.15282951643229e-67,0.089,Cramer's V
+H1,ANOVA slack_after_delay x missed,5188.0,0.0,-0.82,Cohen's d
+H2,Chi-square access_type x missed,215.7,1.5560016062959324e-45,0.074,Cramer's V
+H2,Mann-Whitney geo_quality x missed,145142854.0,7.665006009968469e-09,0.481,prob. of superiority
+H3,ANOVA fc_traffic x missed,872.0,1.3005518081378679e-189,0.34,Cohen's d
+H3,Chi-square rain_bucket x missed,358.5,2.1698519184745515e-77,0.095,Cramer's V

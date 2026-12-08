@@ -1,0 +1,23 @@
+pca_1
+pca_2
+pca_3
+slack_after_delay_min
+dep_delay_min
+planned_stop_number
+geo_quality_score
+typical_access_score
+fc_traffic_index
+fc_rain_mm
+fc_visibility_km
+load_window_min
+driver_miss_rate_60d
+zone_miss_rate_60d
+depot_miss_rate_30d
+driver_tenure_days
+contact_verified
+total_weight_kg
+vehicle_age_days
+days_since_last_service
+service_tier_Same-day
+service_tier_Standard
+building_access_type_Restricted access

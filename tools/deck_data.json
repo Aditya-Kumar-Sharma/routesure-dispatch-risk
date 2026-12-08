@@ -1,0 +1,232 @@
+{
+ "tier": {
+  "Standard": 0.1872,
+  "Same-day": 0.2858,
+  "Priority": 0.3868
+ },
+ "months": {
+  "2025-03": 0.23,
+  "2025-04": 0.237,
+  "2025-05": 0.247,
+  "2025-06": 0.302,
+  "2025-07": 0.316,
+  "2025-08": 0.318,
+  "2025-09": 0.313,
+  "2025-10": 0.232,
+  "2025-11": 0.248,
+  "2025-12": 0.234,
+  "2026-01": 0.251,
+  "2026-02": 0.251,
+  "2026-03": 0.226,
+  "2026-04": 0.237,
+  "2026-05": 0.263,
+  "2026-06": 0.313
+ },
+ "slack": [
+  0.519,
+  0.319,
+  0.225,
+  0.157,
+  0.092
+ ],
+ "rules": [
+  {
+   "rule": "rule_A_premium",
+   "flagged_total": 23916,
+   "flagged_per_day": 45.1,
+   "precision": 0.331,
+   "recall": 0.651,
+   "lift_vs_base": 1.27,
+   "x_times_daily_capacity": 3.0
+  },
+  {
+   "rule": "rule_B_crowded",
+   "flagged_total": 13485,
+   "flagged_per_day": 25.4,
+   "precision": 0.31,
+   "recall": 0.343,
+   "lift_vs_base": 1.19,
+   "x_times_daily_capacity": 1.7
+  }
+ ],
+ "groups": {
+  "Route": 11,
+  "Stop": 10,
+  "Forecast": 6,
+  "History": 6,
+  "Booking": 6,
+  "Parcel": 5,
+  "Route load": 4,
+  "Vehicle": 4,
+  "Driver": 3,
+  "Scans": 3,
+  "Maintenance": 3,
+  "Zone": 3,
+  "Depot": 2
+ },
+ "val_auc": {
+  "Logistic_MLE": 0.736,
+  "GBM": 0.73,
+  "Random_Forest": 0.726,
+  "Decision_Tree": 0.71,
+  "rule_C_min_slack": 0.708,
+  "rule_A_premium": 0.607,
+  "rule_B_crowded": 0.567
+ },
+ "test": {
+  "winner": "Logistic_MLE",
+  "threshold": 0.25,
+  "rows": 7063,
+  "days": 77,
+  "miss_rate": 0.2624,
+  "auc": 0.752,
+  "precision": 0.4389,
+  "recall": 0.6778,
+  "f1": 0.5328,
+  "all_models_auc": {
+   "Logistic_MLE": 0.752,
+   "Decision_Tree": 0.738,
+   "Random_Forest": 0.7446,
+   "GBM": 0.7492
+  },
+  "rule_auc": {
+   "rule_A_premium": 0.626,
+   "rule_B_crowded": 0.538,
+   "rule_C_min_slack": 0.724
+  },
+  "precision_at_15": 0.5524,
+  "misses_caught_per_day": 8.29,
+  "random_precision_at_15": 0.2624,
+  "lift_at_15": 2.11,
+  "share_of_misses_in_top15": 0.3443,
+  "breakeven_fix_rate": 0.6207,
+  "capacity_table": [
+   {
+    "ranking": "Logistic_MLE",
+    "precision_at_15": 0.5524,
+    "misses_caught_per_day": 8.2857,
+    "share_of_all_misses": 0.3443,
+    "lift_vs_random": 2.1055
+   },
+   {
+    "ranking": "Decision_Tree",
+    "precision_at_15": 0.5351,
+    "misses_caught_per_day": 8.026,
+    "share_of_all_misses": 0.3335,
+    "lift_vs_random": 2.0395
+   },
+   {
+    "ranking": "Random_Forest",
+    "precision_at_15": 0.555,
+    "misses_caught_per_day": 8.3247,
+    "share_of_all_misses": 0.3459,
+    "lift_vs_random": 2.1154
+   },
+   {
+    "ranking": "GBM",
+    "precision_at_15": 0.5498,
+    "misses_caught_per_day": 8.2468,
+    "share_of_all_misses": 0.3427,
+    "lift_vs_random": 2.0956
+   },
+   {
+    "ranking": "rule_C_min_slack",
+    "precision_at_15": 0.5169,
+    "misses_caught_per_day": 7.7532,
+    "share_of_all_misses": 0.3222,
+    "lift_vs_random": 1.9702
+   },
+   {
+    "ranking": "rule_A_premium",
+    "precision_at_15": 0.4251,
+    "misses_caught_per_day": 6.3766,
+    "share_of_all_misses": 0.265,
+    "lift_vs_random": 1.6204
+   },
+   {
+    "ranking": "rule_B_crowded",
+    "precision_at_15": 0.303,
+    "misses_caught_per_day": 4.5455,
+    "share_of_all_misses": 0.1889,
+    "lift_vs_random": 1.155
+   },
+   {
+    "ranking": "random pick (expected)",
+    "precision_at_15": 0.2624,
+    "misses_caught_per_day": 3.9353,
+    "share_of_all_misses": 0.1635,
+    "lift_vs_random": 1.0
+   }
+  ],
+  "economics": [
+   {
+    "fix_rate_pct": 100,
+    "model_net_inr_per_day": 1100.0,
+    "random_pick_net_inr_per_day": -423.0,
+    "model_advantage_inr_per_day": 1523.0
+   },
+   {
+    "fix_rate_pct": 75,
+    "model_net_inr_per_day": 375.0,
+    "random_pick_net_inr_per_day": -767.0,
+    "model_advantage_inr_per_day": 1142.0
+   },
+   {
+    "fix_rate_pct": 50,
+    "model_net_inr_per_day": -350.0,
+    "random_pick_net_inr_per_day": -1111.0,
+    "model_advantage_inr_per_day": 761.0
+   },
+   {
+    "fix_rate_pct": 25,
+    "model_net_inr_per_day": -1075.0,
+    "random_pick_net_inr_per_day": -1456.0,
+    "model_advantage_inr_per_day": 381.0
+   }
+  ],
+  "confusion": [
+   3604,
+   1606,
+   597,
+   1256
+  ],
+  "deciles_top_bottom": [
+   0.6789,
+   0.0651
+  ],
+  "segments_tier": [
+   {
+    "segment": "Priority",
+    "rows": 1681,
+    "miss_rate": 0.4123,
+    "auc": 0.7198,
+    "precision": 0.4887,
+    "recall": 0.8413,
+    "share_of_top15_slots": 0.5177,
+    "share_of_all_misses": 0.374
+   },
+   {
+    "segment": "Same-day",
+    "rows": 1941,
+    "miss_rate": 0.2782,
+    "auc": 0.7343,
+    "precision": 0.4215,
+    "recall": 0.7204,
+    "share_of_top15_slots": 0.329,
+    "share_of_all_misses": 0.2914
+   },
+   {
+    "segment": "Standard",
+    "rows": 3441,
+    "miss_rate": 0.1802,
+    "auc": 0.7177,
+    "precision": 0.3807,
+    "recall": 0.4581,
+    "share_of_top15_slots": 0.1532,
+    "share_of_all_misses": 0.3346
+   }
+  ]
+ },
+ "n_features": 66,
+ "nrows": 41485
+}

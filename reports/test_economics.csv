@@ -1,0 +1,5 @@
+fix_rate_pct,model_net_inr_per_day,random_pick_net_inr_per_day,model_advantage_inr_per_day
+100,1100.0,-423.0,1523.0
+75,375.0,-767.0,1142.0
+50,-350.0,-1111.0,761.0
+25,-1075.0,-1456.0,381.0

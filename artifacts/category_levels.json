@@ -1,0 +1,59 @@
+{
+  "service_tier": [
+    "Priority",
+    "Same-day",
+    "Standard"
+  ],
+  "recipient_type": [
+    "Home",
+    "Office",
+    "Shop"
+  ],
+  "building_access_type": [
+    "Apartment security",
+    "Commercial reception",
+    "Easy",
+    "Restricted access",
+    "Unknown"
+  ],
+  "routing_strategy": [
+    "Fixed route",
+    "Optimized",
+    "Zone cluster"
+  ],
+  "training_band": [
+    "Advanced",
+    "Basic",
+    "Intermediate"
+  ],
+  "contract_type": [
+    "Full-time",
+    "Partner"
+  ],
+  "vehicle_type": [
+    "Light truck",
+    "Mini-van",
+    "Two-wheeler"
+  ],
+  "fuel_type": [
+    "Diesel",
+    "Electric",
+    "Petrol"
+  ],
+  "zone_type": [
+    "Dense Urban",
+    "Industrial",
+    "Mixed Residential",
+    "Suburban"
+  ],
+  "depot_id": [
+    "DP01",
+    "DP02",
+    "DP03",
+    "DP04",
+    "DP05",
+    "DP06",
+    "DP07",
+    "DP08"
+  ]
+}
